@@ -1,0 +1,7 @@
+# The Purpose Of This Class Is To Establish Read Only Connectivity And Communications With The Cube Orange Flight Controller
+
+// Configure Connection With RF Tracker
+deviceSerialAddress=serial:///dev/ttyTHS1:57600; //Serial Device Connection For cubeOrange - 57600 Is The Current BaudRate Setting
+cubeOrangeLogLevel=off; // Off, Err, Warn, Info, Debug - This Is Not Currently Working, Need To Fix This
+updateRate=5; //Telemetry / MAVLink Emission Rate - Hz
+

@@ -1,0 +1,20 @@
+# The Purpose Of This File Is To Define The Input Configurations For The RF Detect Class
+
+// Configure Monitoring Client Connections
+monitorData = True; //True or False: Create Socket Connection For Active Data Monitoring With Scripting Utilities
+monitorConnectionInfo = 10.147.18.25:49152; //IP Address & Port For TCP Connection If Monitor Data Is Toggled On
+//monitorConnectionInfo = 192.168.55.1:49152; //IP Address & Port For TCP Connection If Monitor Data Is Toggled On
+connectionsAllowed = 1; //Number Of Client Connections Allowed For TCP Socket Connection
+
+
+// Detection Method Settings
+detectionMode = Simple; //Going To Plumb Up Several Detection Methods, But Start With A Simple One Here
+minDetectionThreshold = 25; //Minimum DB/Hz Value Above The Noise Floor (Defined Below) For A Valid Signal Detection
+noiseFloor = -120; //Noise Floor In DB/Hz - Calibration Based Off Of Live PSD Monitor And Environment
+continuousFrames = 5; //Number Of Continuous Frames Needed For A Valid Target For Tracking
+
+// Configure RF Track Connection
+passToTrack = True; //True or False - Indicates We Should Pass Detection Information To RF Track, Should Only Be False For Debugging / Development
+rfTrackConnectionInfo = 127.0.0.1:49153; //Should Be Local Only - Make Sure This Port Matches rfTrack Config
+
+

@@ -1,0 +1,25 @@
+# The Purpose Of This File Is To Define Parameters For Definition And Configuration Of The Lime SDR Radios Needed For PIDS RF Tracking
+#
+
+// Configure RX channel 0 - Omni Directional Antenna Dedicated SDR
+SDR_SN = 1DBB3758600DB8; //String Type - Pre Determine Which SDR Is Which
+SDR_Type = Non-Directional; //String Type - Delineate That This Serial Number Is The Dipole Antenna Implementation
+channel = 0; //Integer Type - Channel Identifier
+sampleMode = Single; //Only Evaluate One Center Frequency (No Hopping For Multi Target Detection), Or Multi (Hopping)
+sampleRate = 2.5e6; //Float Type
+centerFrequency = 918e6; //Not Used If Sample Mode Is Multi
+centerFrequencies = 915e6,2.5e9; // Vector Of Double Type - Center Frequency To Tune The SDR
+lpfBandwidth = 4e6; // Double Type - Low Pass Filter +/- Tuning Parameter
+normalizedGain = 0.8; //Double Type - Manages Entire Gain Stage, LNA, PGA, etc. Instead Of Individually Tuning
+bufferSize = 1024;16258; //Int Type - Need To Research The Best Way To Size This
+throughputVsLatency = 0.5; //Ratio For LimeSDR API That Specifies Whether To Favor Dataflow Throughput Or Minimize Latency
+
+//Notes About SDR Tuning For The User
+//The Sample Rate Will Drive The Upper and Lower Bounds Of The Band Measured By The SDR +/- From The Center Frequency
+//So For Example, Fs = 10 MHz (10M Samples Per Second) Will Yield +/- 5MHz at RF Off Of The Center Frequency
+//The Band Pass Is Basically Where We Are Trying To Tune Our Radio, So The Lower Bandpass = 910MHz & Upper Band Pass = 920MHz
+//Ideally, Bpass <= The LPF Cutoff Frequency, And The LPF Cutoff Frequency + LPF Filter Transition Width From Pass Band Edge To Stopband
+//Should Be < 1/2 Of The Sampling Frequency. The desired stopband attenuation at the nyquist frequency should be ~40-60dB, really as low as possible
+//Which Means The Attenuation At 1/2 The Sampling Frequency Needs To Be Larger Than This Number
+//Because We Dont Know This Transition For The Radio Yet, So, A 20% Margin Is Generally A Safe Assumption, So The LPF Cutoff ~ 0.8 * (Fs/2) or 0.4 * Fs
+//So, If The Sampling Frequency Is 10 MHz, lpf should be about 4MHz Ish.
